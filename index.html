@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2185b">
+<title>Secundaria “Niños Héroes”</title>
+<style>
+
+:root {
+  --bg: #fff3f8;
+  --surface: #ffffff;
+  --ink: #2b1020;
+  --muted: #7a5468;
+  --line: #f1cfe0;
+  --accent: #c2185b;
+  --hover: #fff0f6;
+  --open: #ffe6f0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.page { max-width: 1280px; margin: 0 auto; padding: 36px 24px 48px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.school { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
+h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; }
+.note { margin: 0; color: var(--muted); font-size: 13px; }
+
+.row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.search { position: relative; flex: 1 1 320px; max-width: 520px; display: block; }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; height: 42px; padding: 0 12px 0 40px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+  font: inherit; color: var(--ink);
+}
+.select { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.select select {
+  height: 42px; min-width: 150px; padding: 0 34px 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+  font: inherit; color: var(--ink);
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.link { height: 42px; padding: 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link[hidden] { display: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+}
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: #e9a3c4; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] .n { color: #ffd0e3; }
+
+.count { margin: 18px 0 10px; color: var(--muted); font-size: 14px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.scroll { overflow: auto; max-height: 72vh; }
+table { width: 100%; min-width: 1120px; border-collapse: separate; border-spacing: 0; }
+thead th {
+  position: sticky; top: 0; z-index: 2; background: #fff7fb;
+  border-bottom: 1px solid var(--line); text-align: left; vertical-align: bottom; padding: 0;
+}
+.th-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  padding: 12px 14px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+}
+.th-btn .code { font-weight: 650; font-size: 13px; }
+.th-btn .nm { font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.25; }
+.th-btn .arrow { font-size: 12px; color: var(--accent); min-height: 14px; }
+th[aria-sort="ascending"] .arrow::after { content: "↑"; }
+th[aria-sort="descending"] .arrow::after { content: "↓"; }
+tbody td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { background: var(--surface); }
+tbody tr.student:hover { background: var(--hover); }
+tbody tr.student.open { background: var(--open); }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { position: sticky; left: 0; border-right: 1px solid var(--line); }
+td:first-child { background: inherit; z-index: 1; }
+thead th:first-child { z-index: 3; }
+.id { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px;
+  border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.lv-Bajo  { background: #fbe9e5; color: #a4301f; }
+.lv-Medio { background: #fff3d3; color: #7a5600; }
+.lv-Alto  { background: #e2f3e7; color: #1f6b3a; }
+.nec { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.nec-0 { background: #fbe6ef; color: #6b3a52; }
+.nec-1 { background: #efe3fb; color: #5b2a86; }
+.nec-2 { background: #fdeacf; color: #8a4b00; }
+.nec-3 { background: #fbdcd7; color: #9b2415; }
+.muted { color: var(--muted); }
+.adapt-toggle {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px 4px 10px; margin: -4px 0 -4px -10px;
+  border: 1px solid transparent; border-radius: 6px; background: none; font: inherit; color: var(--accent); font-weight: 600; cursor: pointer; text-align: left; white-space: nowrap;
+}
+.adapt-toggle:hover { background: #ffe0ee; }
+.adapt-toggle .k { min-width: 20px; padding: 0 6px; border-radius: 999px; background: #fcd3e5; color: var(--accent); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.adapt-toggle .chev { width: 14px; height: 14px; transition: transform .15s ease; }
+.adapt-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+tr.detail td { padding: 0; background: var(--open); }
+.detail-inner { position: sticky; left: 0; width: min(760px, calc(100vw - 52px)); padding: 14px 14px 18px 14px; }
+.detail-inner h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.detail-inner dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 14px; }
+.detail-inner dt { font-weight: 600; color: var(--ink); }
+.detail-inner dt span { color: var(--muted); font-weight: 400; }
+.detail-inner dd { margin: 0; }
+.empty { padding: 48px 24px; text-align: center; color: var(--muted); }
+.empty p { margin: 0 0 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .page { padding: 24px 14px 36px; }
+  h1 { font-size: 28px; }
+  .search { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .adapt-toggle .chev { transition: none; } }
+/*nav*/
+h3 { margin: 36px 0 12px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 6px; background: #fbe6ef; color: #5a2a42; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pad { padding: 18px 20px; }
+tbody td.top, .top td { vertical-align: top; }
+
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li + li { border-top: 1px solid var(--line); }
+.menu a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 20px 24px; color: inherit; text-decoration: none; }
+.menu a:hover { background: var(--hover); }
+.menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.menu .t { display: block; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.menu .d { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; max-width: 62ch; }
+.menu .m { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu svg { width: 18px; height: 18px; color: var(--accent); }
+.intro { margin: 0 0 14px; color: var(--muted); }
+@media (max-width: 640px) { .menu a { padding: 16px 16px; } .menu .m span { display: none; } }
+
+.sect { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sect h3 { margin-bottom: 12px; }
+.stats { display: flex; gap: 28px; flex-wrap: wrap; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.stats b { color: var(--ink); font-size: 20px; font-weight: 650; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: minmax(180px, 1.1fr) 2fr 44px; gap: 16px; align-items: center; }
+.bl { font-size: 14px; } .bl b { margin-right: 4px; }
+.bt { display: flex; height: 30px; border-radius: 6px; overflow: hidden; background: #fbe6ef; gap: 2px; }
+.seg { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 650; min-width: 0; font-variant-numeric: tabular-nums; }
+.l1 { background: #c8503a; color: #fff; } .l2 { background: #e5ac2e; color: #3b2a00; } .l3 { background: #3d8f5c; color: #fff; } .l4 { background: #1d5a34; color: #fff; }
+.l0 { color: var(--muted); font-weight: 400; }
+.bavg { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.form { display: grid; gap: 16px; }
+.fields { display: flex; gap: 14px; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.field input, .field select { height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; color: var(--ink); }
+.field.grow { flex: 1 1 340px; } .field input { width: 150px; }
+fieldset { border: 0; padding: 0; margin: 0; } legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.levels { display: flex; gap: 8px; flex-wrap: wrap; }
+.lv-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lv-opt span { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; font-weight: 600; }
+.lv-opt input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lv-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.desc { margin: 0; min-height: 22px; padding: 10px 14px; border-radius: 8px; background: var(--open); font-size: 14px; }
+.btn { height: 42px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn.ghost { background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+.msg { margin-left: 12px; font-size: 14px; color: #1f6b3a; } .msg.err { color: #a4301f; }
+.nv { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.nv1 { background: #fbe9e5; color: #a4301f; } .nv2 { background: #fff3d3; color: #7a5600; } .nv3 { background: #e2f3e7; color: #1f6b3a; } .nv4 { background: #c9e8d3; color: #14532d; }
+.mini { margin-left: 8px; }
+@media (max-width: 720px) { .bar-row { grid-template-columns: 1fr 44px; } .bl { grid-column: 1 / -1; } .bt { grid-column: 1; } }
+
+.cl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; }
+.cl dt { font-weight: 650; } .cl dt span { color: var(--muted); font-weight: 400; margin-left: 6px; } .cl dd { margin: 0; }
+.mx-t { min-width: 1100px; } .mx-t thead th { padding: 12px 8px; text-align: center; vertical-align: bottom; }
+.an { display: block; font-size: 13px; font-weight: 650; line-height: 1.25; } .ah { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-weight: 400; }
+.mx-t th:first-child { text-align: left; padding-left: 14px; min-width: 230px; }
+tbody th[scope="row"] { background: var(--surface); z-index: 1; padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+td.mx { text-align: center; font-weight: 650; border-right: 1px solid #fff; border-bottom: 1px solid #fff; height: 52px; }
+td.p { background: var(--accent); color: #fff; } td.a { background: #f8bbd9; color: #7a0f3a; } td.e { background: #fbeef4; }
+td.tot, th.tot { text-align: center; font-variant-numeric: tabular-nums; } .foot td, .foot th { font-weight: 650; background: #fff7fb; }
+.on { background: #ffe0ee !important; } td.mx.cur { outline: 2px solid var(--ink); outline-offset: -2px; }
+.key { display: flex; gap: 22px; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.key i { display: inline-block; width: 22px; height: 16px; border-radius: 4px; margin-right: 8px; vertical-align: -3px; }
+
+.tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.d-inner { position: sticky; left: 0; width: min(780px, calc(100vw - 52px)); padding: 14px 14px 18px; }
+.d-inner dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; font-size: 14px; } .d-inner dt { font-weight: 650; } .d-inner dd { margin: 0; }
+
+/*tema*/
+:root { --hot: #d6006f; --blush: #ffd9e8; }
+html { scroll-behavior: auto; scroll-padding-top: 72px; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+.band { background: linear-gradient(115deg, #d6006f 0%, #c2185b 55%, #8f1457 100%); color: #fff; padding: calc(30px + env(safe-area-inset-top)) 24px 28px; }
+.band-in { max-width: 1280px; margin: 0 auto; }
+.band h1 { color: #fff; font-size: clamp(27px, 5.2vw, 42px); line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; }
+.band p { margin: 8px 0 0; font-size: 15px; color: #fff; }
+.page { padding: 0 24px 56px; }
+.nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: var(--bg); margin: 0 -24px 26px; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.nav a:hover { background: var(--blush); }
+.nav a[aria-current="page"] { background: var(--hot); color: #fff; }
+.nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sec-title { margin: 0 0 20px; font-size: clamp(26px, 4.5vw, 34px); line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; color: var(--accent); }
+.view[hidden] { display: none; }
+.scroll { position: relative; }
+.form { grid-template-columns: minmax(0, 1fr); }
+.form, .fields, .field, .levels { min-width: 0; }
+.field select, .field input { max-width: 100%; min-width: 0; }
+.field select { width: 100%; }
+.id { color: var(--accent); }
+.panel { border-top: 3px solid var(--hot); }
+thead th { background: #ffeaf3; }
+.chip:hover { border-color: var(--hot); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip[aria-pressed="true"] .n { color: #ffd0e3; }
+button, a { touch-action: manipulation; }
+.hint { display: none; margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.hint:not([hidden]) { display: block; }
+.menu a { grid-template-columns: auto 1fr auto; }
+.menu a:hover { background: var(--hover); box-shadow: inset 4px 0 0 var(--hot); }
+.tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: #fff; }
+.tile svg { width: 26px; height: 26px; color: #fff; }
+.menu .go { color: var(--hot); }
+.conn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -8px 0 22px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--hot); border-radius: 10px; background: #fff; font-size: 14px; }
+.conn .cm { flex: 1 1 280px; }
+.conn.ok { border-left-color: #2e8b57; } .conn.err .cm { color: #a4301f; }
+.conn form { display: flex; gap: 8px; flex: 0 1 auto; min-width: 0; } .conn form[hidden] { display: none; }
+.conn input { height: 44px; min-width: 0; width: 220px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }
+.conn .btn { height: 44px; padding: 0 18px; }
+@media (max-width: 820px), (pointer: coarse) {
+  .search input, .select select, .field input, .field select { min-height: 48px; height: 48px; font-size: 16px; }
+  .chip { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .link { min-height: 44px; min-width: 44px; font-size: 16px; }
+  .btn { min-height: 48px; font-size: 16px; }
+  .adapt-toggle { min-height: 44px; padding: 0 10px; }
+  .lv-opt span { display: inline-flex; align-items: center; min-height: 46px; font-size: 16px; }
+  .th-btn { min-height: 44px; }
+  .menu a { min-height: 72px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .band { padding: calc(22px + env(safe-area-inset-top)) 16px 20px; }
+  .page { padding: 0 14px 40px; }
+  .nav { margin: 0 -14px 20px; padding: 8px 14px; }
+  .conn form { flex: 1 1 100%; } .conn input { flex: 1 1 auto; width: 100%; font-size: 16px; min-height: 48px; } .conn .btn { min-height: 48px; }
+  .row { gap: 10px; } .select, .select select { width: 100%; } .search { flex-basis: 100%; }
+  tbody td { font-size: 15px; padding: 12px; } .th-btn .nm, .ah, .legend, .note, .count { font-size: 14px; }
+  .th-btn .code, .an { font-size: 14px; } .pill, .nec, .nv, .tag { font-size: 14px; }
+  .mx-t th:first-child { min-width: 150px; } .mx-t thead th { padding: 10px 6px; }
+  .field, .field.grow { flex: 1 1 100%; } .field input { width: 100%; }
+  .levels { display: grid; grid-template-columns: 1fr 1fr; } .lv-opt span { width: 100%; justify-content: center; }
+  .cl, .d-inner dl, .detail-inner dl { grid-template-columns: 1fr; gap: 2px 0; } .detail-inner dt, .d-inner dt, .cl dt { margin-top: 8px; }
+  .menu a { padding: 14px 14px; gap: 12px; } .menu .m span { display: none; } .menu .t { font-size: 17px; }
+  .stats { gap: 18px; } .scroll { max-height: 70vh; }
+  .btn.ghost.mini { margin: 8px 0 0; }
+  .adapt-toggle .k, .select > span, .field, legend, .seg { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="band-in"><h1>Secundaria “Niños Héroes”</h1><p>Datos ficticios de ejemplo</p></div></header>
+<main class="page">
+<nav class="nav" id="tabs" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#alumnos">Alumnos</a><a href="#estrategias">Estrategias</a><a href="#evaluacion">Evaluación</a><a href="#plan-estudios">Plan de estudios</a><a href="#formacion">Formación docente</a></nav>
+<div class="conn" id="conn"><span class="cm" id="conn-msg" role="status">Mostrando datos de ejemplo. Escribe tu clave para conectar con tu hoja de Google.</span>
+<form id="conn-f"><label class="sr" for="conn-k">Clave de la hoja</label><input id="conn-k" type="password" autocomplete="off" placeholder="Clave de tu hoja"><button class="btn" type="submit">Conectar</button></form>
+<button type="button" class="link" id="conn-r" hidden>Actualizar</button><button type="button" class="link" id="conn-d" hidden>Desconectar</button></div>
+<section id="sec-inicio" class="view"><h2 class="sec-title">Elige una sección</h2><nav class="panel" aria-label="Menú principal"><ul class="menu"><li><a href="#alumnos"><span class="tile" style="background:#d6006f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.7c2.4.2 4 1.9 4.5 5"/></svg></span><span><span class="t">Alumnos</span><span class="d">Lista de alumnos con su desempeño por competencia, necesidad de atención y adaptación curricular.</span></span><span class="m"><span data-n="alumnos">40 alumnos</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="#estrategias"><span class="tile" style="background:#e91e63"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span><span class="t">Estrategias</span><span class="d">Estrategias pedagógicas por competencia, con recursos y criterio de evaluación.</span></span><span class="m"><span data-n="estrategias">10 estrategias</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="#evaluacion"><span class="tile" style="background:#c2185b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-5M2 20h20"/></svg></span><span><span class="t">Evaluación</span><span class="d">Tablero de resultados por indicador, formulario de captura y rúbrica de 4 niveles.</span></span><span class="m"><span data-n="evaluacion">10 indicadores</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="#plan-estudios"><span class="tile" style="background:#ad1457"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><span class="t">Plan de estudios</span><span class="d">Competencias, asignaturas y la matriz que relaciona unas con otras.</span></span><span class="m"><span data-n="plan-estudios">10 asignaturas</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="#formacion"><span class="tile" style="background:#d81b7a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span><span><span class="t">Formación docente</span><span class="d">Cursos para docentes ligados a las competencias y a las estrategias.</span></span><span class="m"><span data-n="formacion">3 cursos</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul></nav></section>
+<section id="sec-alumnos" class="view" hidden><h2 class="sec-title">Alumnos</h2>
+<section aria-label="Búsqueda y filtros">
+    <div class="row">
+      <label class="search">
+        <span class="sr">Buscar alumno</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="alumnos-q" type="search" placeholder="Buscar alumno o adaptación" autocomplete="off">
+      </label>
+      <label class="select"><span>Grupo</span><select id="alumnos-grupo"></select></label>
+      <button id="alumnos-clear" class="link" type="button" hidden>Borrar filtros</button>
+    </div>
+    <div class="chips" id="alumnos-chips" role="group" aria-label="Necesidad de atención"></div>
+  </section>
+
+  <p id="alumnos-count" class="count" aria-live="polite"></p>
+
+  <div class="panel">
+    <div class="scroll">
+      <table id="alumnos-tbl">
+        <thead>
+          <tr>
+            <th scope="col" data-key="id"><button class="th-btn" type="button" data-key="id"><span class="code">ID</span><span class="nm">Alumno</span><span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="grupo"><button class="th-btn" type="button" data-key="grupo"><span class="code">Grupo</span><span class="nm">&nbsp;</span><span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="semestre"><button class="th-btn" type="button" data-key="semestre"><span class="code">Semestre</span><span class="nm">&nbsp;</span><span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="c0"></th><th scope="col" data-key="c1"></th><th scope="col" data-key="c2"></th><th scope="col" data-key="c3"></th><th scope="col" data-key="c4"></th>
+            <th scope="col" data-key="nec"><button class="th-btn" type="button" data-key="nec"><span class="code">Necesidad de atención</span><span class="nm">&nbsp;</span><span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="adapt"><button class="th-btn" type="button" data-key="adapt"><span class="code">Adaptación curricular</span><span class="nm">Clic para ver el detalle</span><span class="arrow" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="alumnos-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="sec-estrategias" class="view" hidden><h2 class="sec-title">Estrategias</h2>
+<section aria-label="Búsqueda y filtros"><div class="row"><label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="estrategias-q" type="search" placeholder="Buscar estrategia o recurso" autocomplete="off"></label><label class="select"><span>Competencia</span><select id="estrategias-comp"></select></label><button id="estrategias-clear" class="link" type="button" hidden>Borrar filtros</button></div><div class="chips" id="estrategias-chips" role="group" aria-label="Tipo de actividad"></div></section><p id="estrategias-count" class="count" aria-live="polite"></p><div class="panel"><div class="scroll"><table class="top" style="min-width:1380px"><thead><tr><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">ID</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Estrategia</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Propósito</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Competencia</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Tipo de actividad</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Agrupación</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Recursos</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Criterio de evaluación</span></div></th></tr></thead><tbody id="estrategias-body"></tbody></table></div></div>
+</section>
+<section id="sec-evaluacion" class="view" hidden><h2 class="sec-title">Evaluación</h2>
+<div class="sect"><h3 style="margin-top:0">Tablero de resultados</h3><label class="select"><span>Alumno</span><select id="evaluacion-sel"></select></label></div><p class="stats" id="evaluacion-stats" aria-live="polite"></p><div class="panel pad"><ul class="bars" id="evaluacion-bars"></ul><div class="legend"><span><i class="l1"></i>Nivel 1 Inicial</span><span><i class="l2"></i>Nivel 2 En desarrollo</span><span><i class="l3"></i>Nivel 3 Logrado</span><span><i class="l4"></i>Nivel 4 Destacado</span><span>El número de la derecha es el promedio de nivel.</span></div></div><h3>Capturar resultado</h3><div class="panel pad"><form id="evaluacion-f" class="form"><div class="fields"><label class="field">Alumno<input id="evaluacion-f-al" list="evaluacion-dl" placeholder="ALU-001" required maxlength="7" autocomplete="off"><datalist id="evaluacion-dl"></datalist></label><label class="field grow">Indicador<select id="evaluacion-f-ind"></select></label></div><fieldset><legend>Nivel obtenido</legend><div class="levels"><label class="lv-opt"><input type="radio" name="lvl" value="1" required><span>1 Inicial</span></label><label class="lv-opt"><input type="radio" name="lvl" value="2" required><span>2 En desarrollo</span></label><label class="lv-opt"><input type="radio" name="lvl" value="3" required><span>3 Logrado</span></label><label class="lv-opt"><input type="radio" name="lvl" value="4" required><span>4 Destacado</span></label></div></fieldset><p class="desc" id="evaluacion-f-desc" aria-live="polite"></p><div><button class="btn" type="submit">Guardar resultado</button><span class="msg" id="evaluacion-f-msg" role="status"></span></div></form></div><div class="sect"><h3>Resultados</h3><div style="margin-bottom:12px"><button class="btn ghost" id="evaluacion-csv" type="button">Descargar CSV</button> <button class="btn ghost mini" id="evaluacion-reset" type="button">Volver a los datos de ejemplo</button></div></div><div class="panel"><div class="scroll" style="max-height:56vh"><table style="min-width:640px"><thead><tr><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Alumno</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Indicador</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Nivel obtenido</span></div></th></tr></thead><tbody id="evaluacion-body"></tbody></table></div></div><h3>Rúbrica de 4 niveles</h3><div id="evaluacion-rub"></div>
+</section>
+<section id="sec-plan-estudios" class="view" hidden><h2 class="sec-title">Plan de estudios</h2>
+<h3 style="margin-top:0">Competencias</h3><div class="panel pad"><dl class="cl" id="plan-cl"><dt>C01<span>Comunicación y lectura</span></dt><dd>Comprende, interpreta y produce textos orales y escritos con propósitos y destinatarios diversos.</dd><dt>C02<span>Pensamiento matemático</span></dt><dd>Plantea y resuelve problemas con razonamiento lógico, cálculo e interpretación de datos.</dd><dt>C03<span>Pensamiento científico</span></dt><dd>Explora fenómenos naturales con el método científico y explica con base en evidencias.</dd><dt>C04<span>Convivencia y ciudadanía</span></dt><dd>Convive con respeto, dialoga, resuelve conflictos y participa en su comunidad.</dd><dt>C05<span>Aprender a aprender y TIC</span></dt><dd>Regula su propio aprendizaje y usa las tecnologías digitales de forma crítica y responsable.</dd></dl></div><h3>Matriz competencia × asignatura</h3><p class="key"><span><i style="background:var(--accent)"></i>P: contribución principal</span><span><i style="background:#f8bbd9"></i>A: contribución de apoyo</span><span><i style="background:#fbeef4"></i>Sin relación directa</span></p><div class="panel"><div class="scroll"><table class="mx-t" id="plan-mx"><thead><tr><th scope="col">Competencia</th><th scope="col"><span class="an">Lengua y Literatura</span><span class="ah">5 h por semana</span></th><th scope="col"><span class="an">Matemáticas</span><span class="ah">5 h por semana</span></th><th scope="col"><span class="an">Biología</span><span class="ah">3 h por semana</span></th><th scope="col"><span class="an">Física</span><span class="ah">3 h por semana</span></th><th scope="col"><span class="an">Química</span><span class="ah">3 h por semana</span></th><th scope="col"><span class="an">Formación Cívica y Ética</span><span class="ah">2 h por semana</span></th><th scope="col"><span class="an">Historia</span><span class="ah">3 h por semana</span></th><th scope="col"><span class="an">Geografía</span><span class="ah">3 h por semana</span></th><th scope="col"><span class="an">Tecnología e Informática</span><span class="ah">2 h por semana</span></th><th scope="col"><span class="an">Tutoría y Desarrollo Socioemocional</span><span class="ah">1 h por semana</span></th><th scope="col" class="tot"><span class="an">Asignaturas</span></th><th scope="col" class="tot"><span class="an">Principales</span></th></tr></thead><tbody><tr><th scope="row" data-r="0"><b>C01</b> Comunicación y lectura</th><td class="mx p" data-r="0" data-c="0" title="C01 en Lengua y Literatura: contribución principal">P<span class="sr"></span></td><td class="mx e" data-r="0" data-c="1" title="C01 en Matemáticas: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="0" data-c="2" title="C01 en Biología: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="0" data-c="3" title="C01 en Física: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="0" data-c="4" title="C01 en Química: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx a" data-r="0" data-c="5" title="C01 en Formación Cívica y Ética: contribución de apoyo">A<span class="sr"></span></td><td class="mx p" data-r="0" data-c="6" title="C01 en Historia: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="0" data-c="7" title="C01 en Geografía: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="0" data-c="8" title="C01 en Tecnología e Informática: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx a" data-r="0" data-c="9" title="C01 en Tutoría y Desarrollo Socioemocional: contribución de apoyo">A<span class="sr"></span></td><td class="tot">5</td><td class="tot">2</td></tr><tr><th scope="row" data-r="1"><b>C02</b> Pensamiento matemático</th><td class="mx e" data-r="1" data-c="0" title="C02 en Lengua y Literatura: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="1" data-c="1" title="C02 en Matemáticas: contribución principal">P<span class="sr"></span></td><td class="mx e" data-r="1" data-c="2" title="C02 en Biología: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="1" data-c="3" title="C02 en Física: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="1" data-c="4" title="C02 en Química: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="1" data-c="5" title="C02 en Formación Cívica y Ética: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="1" data-c="6" title="C02 en Historia: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx a" data-r="1" data-c="7" title="C02 en Geografía: contribución de apoyo">A<span class="sr"></span></td><td class="mx a" data-r="1" data-c="8" title="C02 en Tecnología e Informática: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="1" data-c="9" title="C02 en Tutoría y Desarrollo Socioemocional: sin relación directa"><span class="sr">Sin relación</span></td><td class="tot">5</td><td class="tot">2</td></tr><tr><th scope="row" data-r="2"><b>C03</b> Pensamiento científico</th><td class="mx e" data-r="2" data-c="0" title="C03 en Lengua y Literatura: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx a" data-r="2" data-c="1" title="C03 en Matemáticas: contribución de apoyo">A<span class="sr"></span></td><td class="mx p" data-r="2" data-c="2" title="C03 en Biología: contribución principal">P<span class="sr"></span></td><td class="mx p" data-r="2" data-c="3" title="C03 en Física: contribución principal">P<span class="sr"></span></td><td class="mx p" data-r="2" data-c="4" title="C03 en Química: contribución principal">P<span class="sr"></span></td><td class="mx e" data-r="2" data-c="5" title="C03 en Formación Cívica y Ética: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="2" data-c="6" title="C03 en Historia: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="2" data-c="7" title="C03 en Geografía: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="2" data-c="8" title="C03 en Tecnología e Informática: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="2" data-c="9" title="C03 en Tutoría y Desarrollo Socioemocional: sin relación directa"><span class="sr">Sin relación</span></td><td class="tot">6</td><td class="tot">4</td></tr><tr><th scope="row" data-r="3"><b>C04</b> Convivencia y ciudadanía</th><td class="mx a" data-r="3" data-c="0" title="C04 en Lengua y Literatura: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="3" data-c="1" title="C04 en Matemáticas: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="3" data-c="2" title="C04 en Biología: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="3" data-c="3" title="C04 en Física: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="3" data-c="4" title="C04 en Química: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="3" data-c="5" title="C04 en Formación Cívica y Ética: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="3" data-c="6" title="C04 en Historia: contribución de apoyo">A<span class="sr"></span></td><td class="mx a" data-r="3" data-c="7" title="C04 en Geografía: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="3" data-c="8" title="C04 en Tecnología e Informática: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="3" data-c="9" title="C04 en Tutoría y Desarrollo Socioemocional: contribución principal">P<span class="sr"></span></td><td class="tot">5</td><td class="tot">2</td></tr><tr><th scope="row" data-r="4"><b>C05</b> Aprender a aprender y TIC</th><td class="mx p" data-r="4" data-c="0" title="C05 en Lengua y Literatura: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="4" data-c="1" title="C05 en Matemáticas: contribución de apoyo">A<span class="sr"></span></td><td class="mx a" data-r="4" data-c="2" title="C05 en Biología: contribución de apoyo">A<span class="sr"></span></td><td class="mx a" data-r="4" data-c="3" title="C05 en Física: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="4" data-c="4" title="C05 en Química: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx e" data-r="4" data-c="5" title="C05 en Formación Cívica y Ética: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx a" data-r="4" data-c="6" title="C05 en Historia: contribución de apoyo">A<span class="sr"></span></td><td class="mx e" data-r="4" data-c="7" title="C05 en Geografía: sin relación directa"><span class="sr">Sin relación</span></td><td class="mx p" data-r="4" data-c="8" title="C05 en Tecnología e Informática: contribución principal">P<span class="sr"></span></td><td class="mx a" data-r="4" data-c="9" title="C05 en Tutoría y Desarrollo Socioemocional: contribución de apoyo">A<span class="sr"></span></td><td class="tot">7</td><td class="tot">2</td></tr><tr class="foot"><th scope="row">Competencias por asignatura</th><td class="tot">3</td><td class="tot">3</td><td class="tot">2</td><td class="tot">3</td><td class="tot">2</td><td class="tot">2</td><td class="tot">3</td><td class="tot">4</td><td class="tot">3</td><td class="tot">3</td><td></td><td></td></tr></tbody></table></div></div><h3>Asignaturas</h3><div class="panel"><div class="scroll"><table style="min-width:560px" id="plan-asg"><thead><tr><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">ID</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Asignatura</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Área</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Horas por semana</span></div></th></tr></thead><tbody><tr><td><span class="id">ASG-01</span></td><td style="font-weight:600">Lengua y Literatura</td><td>Lenguaje y comunicación</td><td class="num">5</td></tr><tr><td><span class="id">ASG-02</span></td><td style="font-weight:600">Matemáticas</td><td>Pensamiento matemático</td><td class="num">5</td></tr><tr><td><span class="id">ASG-03</span></td><td style="font-weight:600">Biología</td><td>Ciencias</td><td class="num">3</td></tr><tr><td><span class="id">ASG-04</span></td><td style="font-weight:600">Física</td><td>Ciencias</td><td class="num">3</td></tr><tr><td><span class="id">ASG-05</span></td><td style="font-weight:600">Química</td><td>Ciencias</td><td class="num">3</td></tr><tr><td><span class="id">ASG-06</span></td><td style="font-weight:600">Formación Cívica y Ética</td><td>Ética y ciudadanía</td><td class="num">2</td></tr><tr><td><span class="id">ASG-07</span></td><td style="font-weight:600">Historia</td><td>Ciencias sociales</td><td class="num">3</td></tr><tr><td><span class="id">ASG-08</span></td><td style="font-weight:600">Geografía</td><td>Ciencias sociales</td><td class="num">3</td></tr><tr><td><span class="id">ASG-09</span></td><td style="font-weight:600">Tecnología e Informática</td><td>Tecnología</td><td class="num">2</td></tr><tr><td><span class="id">ASG-10</span></td><td style="font-weight:600">Tutoría y Desarrollo Socioemocional</td><td>Desarrollo personal</td><td class="num">1</td></tr><tr class="foot"><td></td><td>Total semanal</td><td></td><td class="num">30</td></tr></tbody></table></div></div>
+</section>
+<section id="sec-formacion" class="view" hidden><h2 class="sec-title">Formación docente</h2>
+<section aria-label="Búsqueda"><div class="row"><label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="formacion-q" type="search" placeholder="Buscar curso o asignatura" autocomplete="off"></label><button id="formacion-clear" class="link" type="button" hidden>Borrar búsqueda</button></div></section><p id="formacion-count" class="count" aria-live="polite"></p><div class="panel"><div class="scroll"><table class="top" style="min-width:1220px"><thead><tr><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">ID</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Curso</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Competencia</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Asignaturas</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Estrategias</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Horas</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Modalidad</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Alumnos en nivel Bajo</span></div></th><th scope="col"><div class="th-btn" style="cursor:default"><span class="code">Detalle</span></div></th></tr></thead><tbody id="formacion-body"></tbody></table></div></div>
+</section>
+</main>
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbyiJjAmRnMeUvXUH40HezPqT-QcomwGccaJMC1sdAEpYq4RqF5YQT7_A10m_yQrAcKJKQ/exec";
+const API_CLAVE = "";   // opcional: escribe aquí tu clave para no teclearla; quien abra este archivo podrá verla
+const NH = { subs: {}, T: null, CN: {C01:"Comunicación y lectura",C02:"Pensamiento matemático",C03:"Pensamiento científico",C04:"Convivencia y ciudadanía",C05:"Aprender a aprender y TIC"},
+  reg(n, f) { this.subs[n] = f; }, addHints() {},
+  key() { try { return API_CLAVE || localStorage.getItem("nh-clave") || ""; } catch (e) { return API_CLAVE; } },
+  get(k) { return fetch(API_URL + "?clave=" + encodeURIComponent(k)).then(r => r.json()); },
+  post(b) { return fetch(API_URL, { method: "POST", body: JSON.stringify(Object.assign({ clave: this.key() }, b)) }).then(r => r.json()); } };
+(function(){
+
+let STUDENTS = [
+ {
+  "id": "ALU-001",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Alto",
+   "Alto",
+   "Alto",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-002",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Medio",
+   "Alto",
+   "Medio",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-003",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Bajo",
+   "Medio"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-004",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Alto",
+   "Medio",
+   "Medio",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-005",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Alto",
+   "Medio",
+   "Alto",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-006",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Medio",
+   "Medio",
+   "Medio",
+   "Alto",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-007",
+  "grupo": "1°A",
+  "semestre": 1,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   }
+  ]
+ },
+ {
+  "id": "ALU-008",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Alto",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   }
+  ]
+ },
+ {
+  "id": "ALU-009",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Medio",
+   "Alto",
+   "Medio",
+   "Medio",
+   "Bajo"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-010",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Bajo",
+   "Alto",
+   "Alto",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   }
+  ]
+ },
+ {
+  "id": "ALU-011",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Medio",
+   "Alto",
+   "Medio",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-012",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Alto",
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Bajo"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-013",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Medio",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-014",
+  "grupo": "1°B",
+  "semestre": 1,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   }
+  ]
+ },
+ {
+  "id": "ALU-015",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   }
+  ]
+ },
+ {
+  "id": "ALU-016",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Alto",
+   "Alto",
+   "Medio",
+   "Alto",
+   "Bajo"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-017",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Alto",
+   "Alto",
+   "Medio"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   }
+  ]
+ },
+ {
+  "id": "ALU-018",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Bajo",
+   "Medio"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-019",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Bajo",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   }
+  ]
+ },
+ {
+  "id": "ALU-020",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Alto",
+   "Medio",
+   "Alto",
+   "Alto",
+   "Alto"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-021",
+  "grupo": "2°A",
+  "semestre": 3,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   }
+  ]
+ },
+ {
+  "id": "ALU-022",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Bajo",
+   "Alto"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-023",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Alto",
+   "Alto",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   }
+  ]
+ },
+ {
+  "id": "ALU-024",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Alto",
+   "Medio",
+   "Bajo",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-025",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Medio",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-026",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Medio",
+   "Medio",
+   "Medio",
+   "Bajo",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-027",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Medio"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-028",
+  "grupo": "2°B",
+  "semestre": 3,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Bajo",
+   "Alto",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-029",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Alto",
+   "Medio",
+   "Alto",
+   "Bajo",
+   "Medio"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-030",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Alto",
+   "Alto",
+   "Alto",
+   "Alto",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-031",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-032",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Medio",
+   "Alto",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-033",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Alto",
+   "Alto",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   }
+  ]
+ },
+ {
+  "id": "ALU-034",
+  "grupo": "3°A",
+  "semestre": 5,
+  "d": [
+   "Alto",
+   "Alto",
+   "Alto",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Sin necesidad",
+  "tipo": "Ninguna",
+  "items": []
+ },
+ {
+  "id": "ALU-035",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Alto",
+   "Bajo",
+   "Bajo",
+   "Medio"
+  ],
+  "nec": "Atención focalizada",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   }
+  ]
+ },
+ {
+  "id": "ALU-036",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   }
+  ]
+ },
+ {
+  "id": "ALU-037",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Alto"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   }
+  ]
+ },
+ {
+  "id": "ALU-038",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Alto",
+   "Medio",
+   "Bajo",
+   "Medio",
+   "Medio"
+  ],
+  "nec": "Seguimiento",
+  "tipo": "Ajuste razonable",
+  "items": [
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   }
+  ]
+ },
+ {
+  "id": "ALU-039",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Bajo",
+   "Medio",
+   "Bajo",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C01",
+    "t": "lectura guiada y textos con apoyo visual"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ },
+ {
+  "id": "ALU-040",
+  "grupo": "3°B",
+  "semestre": 5,
+  "d": [
+   "Medio",
+   "Bajo",
+   "Bajo",
+   "Bajo",
+   "Bajo"
+  ],
+  "nec": "Atención prioritaria",
+  "tipo": "Adecuación curricular con reducción de contenidos",
+  "items": [
+   {
+    "c": "C02",
+    "t": "material manipulable y problemas graduados"
+   },
+   {
+    "c": "C03",
+    "t": "guías de experimento paso a paso"
+   },
+   {
+    "c": "C04",
+    "t": "tutoría entre pares y acuerdos de convivencia"
+   },
+   {
+    "c": "C05",
+    "t": "organizadores gráficos y agenda de tareas"
+   }
+  ]
+ }
+];
+
+const COMP = [
+  ["C01", "Comunicación y lectura"],
+  ["C02", "Pensamiento matemático"],
+  ["C03", "Pensamiento científico"],
+  ["C04", "Convivencia y ciudadanía"],
+  ["C05", "Aprender a aprender y TIC"]
+];
+const NEC = ["Sin necesidad", "Seguimiento", "Atención focalizada", "Atención prioritaria"];
+const LVL = { Bajo: 0, Medio: 1, Alto: 2 };
+
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+STUDENTS.forEach(s => {
+  s.k = s.items.length;
+  s.h = norm([s.id, s.grupo, "semestre " + s.semestre, s.nec, s.tipo,
+    ...s.items.map(i => i.c + " " + i.t), ...s.d].join(" "));
+});
+
+const state = { q: "", grupo: "", nec: "", sort: { key: "id", dir: 1 }, open: new Set() };
+const $=id=>document.getElementById("alumnos-"+id);
+
+// Encabezados de competencias
+COMP.forEach((c, i) => {
+  const th = document.querySelector('th[data-key="c' + i + '"]');
+  th.innerHTML = '<button class="th-btn" type="button" data-key="c' + i + '"><span class="code">' + c[0] +
+    '</span><span class="nm">' + esc(c[1]) + '</span><span class="arrow" aria-hidden="true"></span></button>';
+});
+
+// Opciones de grupo
+const grupos = [...new Set(STUDENTS.map(s => s.grupo))].sort((a, b) => a.localeCompare(b, "es"));
+$("grupo").innerHTML = '<option value="">Todos los grupos</option>' +
+  grupos.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join("");
+
+function sortValue(s, key) {
+  if (key === "id") return s.id;
+  if (key === "grupo") return s.grupo;
+  if (key === "semestre") return s.semestre;
+  if (key === "nec") return NEC.indexOf(s.nec);
+  if (key === "adapt") return s.k;
+  return LVL[s.d[Number(key.slice(1))]];
+}
+
+function chev() {
+  return '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+}
+
+function rowHtml(s) {
+  const open = state.open.has(s.id);
+  const cells = s.d.map(v => '<td><span class="pill lv-' + v + '"><i></i>' + v + '</span></td>').join("");
+  let adapt;
+  if (!s.k) {
+    adapt = '<span class="muted">Ninguna</span>';
+  } else {
+    const label = s.tipo.startsWith("Adecuación") ? "Adecuación curricular" : s.tipo;
+    adapt = '<button type="button" class="adapt-toggle" aria-expanded="' + open + '" aria-controls="d-' + s.id + '" data-id="' + s.id + '">' +
+      '<span>' + esc(label) + '</span><span class="k">' + s.k + '</span>' + chev() + '</button>';
+  }
+  let html = '<tr class="student' + (open ? " open" : "") + '">' +
+    '<td><span class="id">' + s.id + '</span></td>' +
+    '<td>' + esc(s.grupo) + '</td>' +
+    '<td class="num">' + s.semestre + '</td>' + cells +
+    '<td><span class="nec nec-' + NEC.indexOf(s.nec) + '">' + esc(s.nec) + '</span></td>' +
+    '<td>' + adapt + '</td></tr>';
+  if (open && s.k) {
+    html += '<tr class="detail" id="d-' + s.id + '"><td colspan="10"><div class="detail-inner">' +
+      '<h3>' + esc(s.tipo) + '</h3><dl>' +
+      s.items.map(i => {
+        const nm = COMP.find(c => c[0] === i.c);
+        return '<dt>' + i.c + ' <span>' + esc(nm ? nm[1] : "") + '</span></dt><dd>' + esc(i.t) + '</dd>';
+      }).join("") + '</dl></div></td></tr>';
+  }
+  return html;
+}
+
+function render() {
+  const words = norm(state.q.trim()).split(/\s+/).filter(Boolean);
+  const base = STUDENTS.filter(s => words.every(w => s.h.includes(w)) && (!state.grupo || s.grupo === state.grupo));
+  const counts = NEC.map(n => base.filter(s => s.nec === n).length);
+  const list = base.filter(s => !state.nec || s.nec === state.nec);
+
+  const { key, dir } = state.sort;
+  list.sort((a, b) => {
+    const x = sortValue(a, key), y = sortValue(b, key);
+    const c = typeof x === "string" ? x.localeCompare(y, "es", { numeric: true }) : x - y;
+    return (c || a.id.localeCompare(b.id)) * dir;
+  });
+
+  const chips = [["", "Todas", base.length]].concat(NEC.map((n, i) => [n, n, counts[i]]));
+  $("chips").innerHTML = chips.map(c =>
+    '<button type="button" class="chip" data-nec="' + esc(c[0]) + '" aria-pressed="' + (state.nec === c[0]) + '">' +
+    esc(c[1]) + ' <span class="n">' + c[2] + '</span></button>').join("");
+
+  $("count").textContent = "Mostrando " + list.length + " de " + STUDENTS.length + " alumnos";
+  $("clear").hidden = !(state.q || state.grupo || state.nec);
+
+  if (!list.length) {
+    $("body").innerHTML = '<tr><td colspan="10"><div class="empty"><p>Ningún alumno coincide con la búsqueda o los filtros.</p>' +
+      '<button type="button" class="link" id="alumnos-empty-clear">Borrar filtros</button></div></td></tr>';
+  } else {
+    $("body").innerHTML = list.map(rowHtml).join("");
+  }
+
+  $("tbl").querySelectorAll("thead th").forEach(th => {
+    th.setAttribute("aria-sort", th.dataset.key === key ? (dir === 1 ? "ascending" : "descending") : "none");
+  });
+}
+
+function clearAll() {
+  state.q = ""; state.grupo = ""; state.nec = "";
+  $("q").value = ""; $("grupo").value = "";
+  render();
+}
+
+$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("grupo").addEventListener("change", e => { state.grupo = e.target.value; render(); });
+$("clear").addEventListener("click", clearAll);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.nec = b.dataset.nec; render();
+});
+$("tbl").querySelector("thead").addEventListener("click", e => {
+  const b = e.target.closest(".th-btn"); if (!b) return;
+  const k = b.dataset.key;
+  state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: 1 };
+  render();
+});
+$("body").addEventListener("click", e => {
+  if (e.target.closest("#alumnos-empty-clear")) { clearAll(); return; }
+  const b = e.target.closest(".adapt-toggle"); if (!b) return;
+  const id = b.dataset.id;
+  state.open.has(id) ? state.open.delete(id) : state.open.add(id);
+  render();
+  const again = document.querySelector('.adapt-toggle[data-id="' + id + '"]'); if (again) again.focus();
+});
+
+render();
+
+NH.reg("alumnos",T=>{
+  STUDENTS=T.ALUMNOS.map(r=>{const L=String(r.ADAPTACION_CURRICULAR||"").split("\n"),key=c=>Object.keys(r).find(k=>k.indexOf(c+" ")===0);
+    return {id:r.ID_ALUMNO,grupo:String(r.GRUPO),semestre:r.SEMESTRE,d:COMP.map(c=>r[key(c[0])]),nec:r.NECESIDAD_DE_ATENCION,tipo:L[0],
+      items:L.slice(1).filter(x=>/^C0\d: /.test(x)).map(x=>({c:x.slice(0,3),t:x.slice(5)}))};});
+  STUDENTS.forEach(s=>{s.k=s.items.length;s.h=norm([s.id,s.grupo,"semestre "+s.semestre,s.nec,s.tipo,...s.items.map(i=>i.c+" "+i.t),...s.d].join(" "));});
+  const gs=[...new Set(STUDENTS.map(s=>s.grupo))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("grupo").innerHTML='<option value="">Todos los grupos</option>'+gs.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join("");
+  state.grupo="";state.open.clear();render();
+});
+
+})();
+(function(){
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const $=id=>document.getElementById("estrategias-"+id);
+const words=q=>norm(q.trim()).split(/\s+/).filter(Boolean);
+let D=[{"id": "EST-01", "n": "Lectura en voz alta con pausas reflexivas", "p": "Mejorar la fluidez y la comprensión lectora", "c": "C01", "t": "Práctica guiada", "a": "Parejas", "r": "Textos breves graduados, marcadores, fichas de preguntas", "e": "Rúbrica de fluidez y comprensión (4 niveles)"}, {"id": "EST-02", "n": "Círculos de lectura", "p": "Fomentar el análisis y la discusión de textos", "c": "C01", "t": "Discusión", "a": "Cooperativa", "r": "Novela juvenil, tarjetas de roles (moderador, sintetizador)", "e": "Lista de cotejo de participación y calidad de argumentos"}, {"id": "EST-03", "n": "Diario de escritura semanal", "p": "Desarrollar redacción con coherencia y cohesión", "c": "C01", "t": "Práctica guiada", "a": "Individual", "r": "Cuaderno, banco de temas, guía de revisión", "e": "Rúbrica de redacción (ortografía, estructura, ideas)"}, {"id": "EST-04", "n": "Debate estructurado", "p": "Argumentar con evidencias y escuchar con respeto", "c": "C01", "t": "Discusión", "a": "Grupal", "r": "Tarjetas de postura, cronómetro, hoja de evidencias", "e": "Rúbrica de argumentación y respeto de turnos"}, {"id": "EST-05", "n": "Resumen con organizador gráfico", "p": "Identificar ideas principales y secundarias", "c": "C01", "t": "Práctica guiada", "a": "Individual", "r": "Plantillas de mapa conceptual, textos informativos", "e": "Producto evaluado con rúbrica analítica"}, {"id": "EST-06", "n": "Producción de podcast escolar", "p": "Fortalecer la expresión oral y la planeación de mensajes", "c": "C01", "t": "Proyecto", "a": "Cooperativa", "r": "Guion, grabadora o celular, software de edición gratuito", "e": "Rúbrica de expresión oral y guion"}, {"id": "EST-07", "n": "Resolución de problemas con situaciones cotidianas", "p": "Aplicar operaciones y razonamiento en contextos reales", "c": "C02", "t": "Práctica guiada", "a": "Parejas", "r": "Fichas de problemas contextualizados, calculadora", "e": "Rúbrica de procedimiento, resultado y justificación"}, {"id": "EST-08", "n": "Material manipulable para fracciones y álgebra", "p": "Visualizar conceptos abstractos de forma concreta", "c": "C02", "t": "Práctica guiada", "a": "Cooperativa", "r": "Regletas, fichas algebraicas, tangram", "e": "Lista de cotejo de uso de representaciones"}, {"id": "EST-09", "n": "Juegos de estrategia matemática", "p": "Desarrollar el razonamiento lógico de manera lúdica", "c": "C02", "t": "Juego", "a": "Cooperativa", "r": "Tableros, cartas numéricas, dados", "e": "Registro de observación de estrategias empleadas"}, {"id": "EST-10", "n": "Proyecto de presupuesto familiar", "p": "Aplicar porcentajes y proporcionalidad", "c": "C02", "t": "Proyecto", "a": "Individual", "r": "Tickets de compra, hoja de cálculo, calculadora", "e": "Rúbrica de proyecto y presentación de resultados"}], COMP={"C01": "Comunicación y lectura", "C02": "Pensamiento matemático", "C03": "Pensamiento científico", "C04": "Convivencia y ciudadanía", "C05": "Aprender a aprender y TIC"};
+
+D.forEach(s=>s.h=norm([s.id,s.n,s.p,s.c,COMP[s.c],s.t,s.a,s.r,s.e].join(" ")));
+let TIPOS=[...new Set(D.map(s=>s.t))], st={q:"",c:"",t:""};
+$("comp").innerHTML='<option value="">Todas las competencias</option>'+Object.entries(COMP).map(([k,v])=>'<option value="'+k+'">'+k+' '+esc(v)+'</option>').join("");
+function render(){
+  const w=words(st.q), base=D.filter(s=>w.every(x=>s.h.includes(x))&&(!st.c||s.c===st.c)), list=base.filter(s=>!st.t||s.t===st.t);
+  $("chips").innerHTML=[["","Todos",base.length]].concat(TIPOS.map(t=>[t,t,base.filter(s=>s.t===t).length])).map(c=>
+    '<button type="button" class="chip" data-v="'+esc(c[0])+'" aria-pressed="'+(st.t===c[0])+'">'+esc(c[1])+' <span class="n">'+c[2]+'</span></button>').join("");
+  $("count").textContent="Mostrando "+list.length+" de "+D.length+" estrategias";
+  $("clear").hidden=!(st.q||st.c||st.t);
+  $("body").innerHTML=list.length?list.map(s=>'<tr><td><span class="id">'+s.id+'</span></td><td style="min-width:200px;font-weight:600">'+esc(s.n)+
+    '</td><td style="min-width:230px">'+esc(s.p)+'</td><td style="min-width:150px"><b>'+s.c+'</b> '+esc(COMP[s.c])+'</td><td><span class="tag">'+esc(s.t)+
+    '</span></td><td>'+esc(s.a)+'</td><td style="min-width:230px">'+esc(s.r)+'</td><td style="min-width:230px">'+esc(s.e)+'</td></tr>').join("")
+    :'<tr><td colspan="8"><div class="empty"><p>Ninguna estrategia coincide con la búsqueda o los filtros.</p><button type="button" class="link" id="estrategias-ec">Borrar filtros</button></div></td></tr>';
+}
+function clearAll(){st.q=st.c=st.t="";$("q").value="";$("comp").value="";render();}
+$("q").oninput=e=>{st.q=e.target.value;render();};
+$("comp").onchange=e=>{st.c=e.target.value;render();};
+$("clear").onclick=clearAll;
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(b){st.t=b.dataset.v;render();}};
+$("body").onclick=e=>{if(e.target.closest("#estrategias-ec"))clearAll();};
+render();
+
+NH.reg("estrategias",T=>{
+  D=T.ESTRATEGIAS.map(r=>({id:r.ID_ESTRATEGIA,n:r.NOMBRE,p:r.PROPOSITO,c:r.ID_COMPETENCIA,t:r.TIPO_DE_ACTIVIDAD,a:r.AGRUPACION,r:r.RECURSOS,e:r.CRITERIO_DE_EVALUACION}));
+  D.forEach(s=>s.h=norm([s.id,s.n,s.p,s.c,COMP[s.c],s.t,s.a,s.r,s.e].join(" ")));
+  TIPOS=[...new Set(D.map(s=>s.t))];st.t="";render();
+});
+
+})();
+(function(){
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const $=id=>document.getElementById("evaluacion-"+id);
+const words=q=>norm(q.trim()).split(/\s+/).filter(Boolean);
+let IND=[{"id": "I01", "c": "C01", "a": "ASG-01", "t": "Comprende e interpreta textos informativos y literarios", "n": ["Localiza solo datos explícitos y necesita apoyo constante para comprender el texto.", "Identifica la idea principal, pero tiene dificultad para distinguir ideas secundarias o inferir información.", "Interpreta el sentido global del texto e infiere información implícita con apoyo mínimo.", "Interpreta y contrasta textos, y fundamenta sus inferencias de forma autónoma."]}, {"id": "I02", "c": "C01", "a": "ASG-07", "t": "Comunica por escrito explicaciones históricas con argumentos", "n": ["Redacta ideas sueltas, sin orden ni uso de evidencias.", "Organiza sus ideas de forma básica; usa pocas evidencias o presenta errores de cohesión.", "Redacta textos coherentes que incluyen evidencias y conectores adecuados.", "Elabora textos claros y bien argumentados, con evidencias variadas y vocabulario preciso."]}, {"id": "I03", "c": "C02", "a": "ASG-02", "t": "Resuelve problemas aplicando operaciones, proporcionalidad y álgebra", "n": ["Reconoce los datos del problema, pero no logra plantear un procedimiento.", "Plantea un procedimiento parcial; comete errores de cálculo o no verifica el resultado.", "Plantea y resuelve el problema con un procedimiento correcto y verifica su resultado.", "Resuelve problemas nuevos con más de un procedimiento y justifica su elección."]}, {"id": "I04", "c": "C02", "a": "ASG-04", "t": "Interpreta datos y gráficas de fenómenos de movimiento y fuerza", "n": ["Lee datos aislados de una tabla o gráfica sin relacionarlos.", "Describe tendencias simples, pero no calcula magnitudes con precisión.", "Interpreta gráficas y calcula magnitudes con las unidades correctas.", "Predice comportamientos a partir de los datos y explica las relaciones entre variables."]}, {"id": "I05", "c": "C03", "a": "ASG-03", "t": "Formula hipótesis y analiza evidencias en una investigación", "n": ["Sigue los pasos de la investigación sin formular hipótesis propias.", "Formula hipótesis poco precisas y registra los datos de forma incompleta.", "Formula hipótesis comprobables y extrae conclusiones a partir de los datos registrados.", "Diseña la investigación, controla variables y valora las limitaciones de sus conclusiones."]}, {"id": "I06", "c": "C03", "a": "ASG-05", "t": "Explica transformaciones de la materia a partir de experimentos", "n": ["Describe lo observado sin relacionarlo con conceptos científicos.", "Relaciona parcialmente lo observado con conceptos, con algunas imprecisiones.", "Explica el fenómeno con conceptos científicos correctos y evidencia del experimento.", "Explica el fenómeno, lo conecta con situaciones cotidianas y propone variantes del experimento."]}, {"id": "I07", "c": "C04", "a": "ASG-06", "t": "Dialoga y toma acuerdos respetando opiniones distintas", "n": ["Participa poco en el diálogo o interrumpe con frecuencia a sus compañeros.", "Expresa su opinión, pero le cuesta escuchar y considerar otros puntos de vista.", "Escucha, argumenta y participa en los acuerdos del grupo con respeto.", "Facilita el diálogo, integra puntos de vista distintos y ayuda al grupo a llegar a acuerdos."]}, {"id": "I08", "c": "C04", "a": "ASG-10", "t": "Maneja conflictos con estrategias de mediación", "n": ["Ante un conflicto reacciona de forma impulsiva o evita participar.", "Reconoce el conflicto, pero necesita la guía del docente para resolverlo.", "Aplica pasos de diálogo para resolver conflictos con autonomía.", "Media en conflictos entre compañeros y propone soluciones que satisfacen a las partes."]}, {"id": "I09", "c": "C05", "a": "ASG-09", "t": "Busca, evalúa y usa información digital de forma crítica", "n": ["Utiliza la primera fuente que encuentra sin revisar su origen.", "Compara algunas fuentes, pero aplica criterios de confiabilidad de forma irregular.", "Selecciona fuentes confiables con criterios claros y las cita correctamente.", "Contrasta varias fuentes, detecta información falsa y organiza los hallazgos de forma original."]}, {"id": "I10", "c": "C05", "a": "ASG-01", "t": "Planifica y autoevalúa sus tareas y tiempos de estudio", "n": ["Realiza sus tareas solo con recordatorios constantes y sin plan.", "Usa una agenda de forma ocasional y revisa poco su avance.", "Planifica sus actividades semanales y revisa su cumplimiento.", "Planifica, ajusta su estrategia según los resultados y orienta a otros en su organización."]}], DATA0={"ALU-001": [4, 3, 3, 4, 3, 4, 3, 3, 2, 3], "ALU-002": [3, 3, 4, 4, 2, 3, 3, 3, 3, 3], "ALU-003": [2, 3, 1, 1, 2, 2, 1, 2, 3, 3], "ALU-004": [3, 4, 4, 3, 3, 3, 2, 3, 2, 3], "ALU-005": [4, 3, 3, 3, 4, 3, 2, 1, 2, 2], "ALU-006": [3, 4, 3, 2, 3, 3, 4, 3, 4, 2], "ALU-007": [1, 1, 3, 4, 2, 4, 4, 3, 2, 3], "ALU-008": [2, 1, 2, 2, 4, 4, 4, 3, 3, 2], "ALU-009": [3, 3, 4, 4, 2, 2, 4, 2, 1, 1], "ALU-010": [2, 1, 3, 4, 3, 3, 2, 4, 3, 4]};
+
+const KEY="nh-evaluacion-v1", NIV=["Inicial","En desarrollo","Logrado","Destacado"];
+let S=null, sel="", LIVE=false;
+const fresh=()=>{const d={};for(const a in DATA0){d[a]={};IND.forEach((x,i)=>d[a][x.id]=DATA0[a][i]);}return{d,e:[]};};
+try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+if(!S||!S.d)S=fresh();
+const persist=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const alumnos=()=>Object.keys(S.d).sort();
+function rows(){const o=[];for(const a of alumnos()){if(sel&&a!==sel)continue;for(const x of IND){const v=S.d[a][x.id];if(v)o.push([a,x.id,v]);}}return o;}
+function render(){
+  const rs=rows(), n=rs.length, avg=n?rs.reduce((s,r)=>s+r[2],0)/n:0, hi=rs.filter(r=>r[2]>=3).length;
+  $("stats").innerHTML='<span><b>'+n+'</b>resultados</span><span><b>'+(n?avg.toFixed(2):"–")+'</b>promedio de nivel</span><span><b>'+(n?Math.round(hi/n*100)+"%":"–")+'</b>en nivel 3 o 4</span>';
+  $("bars").innerHTML=IND.map(x=>{
+    const lv=[0,0,0,0];rs.forEach(r=>{if(r[1]===x.id)lv[r[2]-1]++;});
+    const m=lv.reduce((a,b)=>a+b,0), av=m?lv.reduce((s,c,i)=>s+c*(i+1),0)/m:0;
+    const segs=lv.map((c,i)=>c?'<span class="seg l'+(i+1)+'" style="flex:'+c+'">'+c+'</span>':"").join("")||'<span class="seg l0" style="flex:1">Sin resultados</span>';
+    return '<li class="bar-row"><div class="bl"><b>'+x.id+'</b>'+esc(x.t)+'</div><div class="bt" role="img" aria-label="'+x.id+': '+lv.map((c,i)=>c+' en nivel '+(i+1)).join(', ')+'">'+segs+'</div><div class="bavg">'+(m?av.toFixed(1):"–")+'</div></li>';
+  }).join("");
+  $("body").innerHTML=rs.length?rs.map(r=>{const x=IND.find(i=>i.id===r[1]);
+    return '<tr><td><span class="id">'+r[0]+'</span></td><td><b>'+r[1]+'</b> '+esc(x.t)+'</td><td><span class="nv nv'+r[2]+'">'+r[2]+' '+NIV[r[2]-1]+'</span>'+(S.e.includes(r[0]+"|"+r[1])?' <span class="tag">Capturado</span>':"")+'</td></tr>';}).join("")
+    :'<tr><td colspan="3"><div class="empty"><p>Todavía no hay resultados para este alumno.</p></div></td></tr>';
+  const as=alumnos();
+  $("sel").innerHTML='<option value="">Todos los alumnos</option>'+as.map(a=>'<option value="'+a+'"'+(a===sel?" selected":"")+'>'+a+'</option>').join("");
+  $("dl").innerHTML=as.map(a=>'<option value="'+a+'">').join("");
+}
+$("f-ind").innerHTML=IND.map(x=>'<option value="'+x.id+'">'+x.id+' – '+esc(x.t)+'</option>').join("");
+function desc(){const x=IND.find(i=>i.id===$("f-ind").value), r=document.querySelector('input[name=lvl]:checked');
+  $("f-desc").textContent=r?"Nivel "+r.value+" ("+NIV[r.value-1]+"): "+x.n[r.value-1]:"Elige un nivel para ver su descriptor en la rúbrica.";}
+const msg=(t,err)=>{$("f-msg").textContent=t;$("f-msg").className="msg"+(err?" err":"");};
+$("f").addEventListener("change",desc);
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const al=$("f-al").value.trim().toUpperCase();
+  if(!/^ALU-\d{3}$/.test(al)){msg("Escribe el ID con el formato ALU-001.",true);return;}
+  const ind=$("f-ind").value, lv=+document.querySelector('input[name=lvl]:checked').value;
+  if(LIVE){
+    if(!S.d[al]){msg("Ese alumno no existe en la hoja.",true);return;}
+    msg("Guardando en la hoja…");
+    NH.post({accion:"guardar",tabla:"RESULTADOS",fila:{ID_ALUMNO:al,ID_INDICADOR:ind,NIVEL_OBTENIDO:lv}}).then(r=>{
+      if(!r.ok){msg(r.error,true);return;}
+      S.d[al][ind]=lv;const k=al+"|"+ind;if(!S.e.includes(k))S.e.push(k);
+      msg("Guardado en la hoja: "+al+", "+ind+", nivel "+lv+".");render();
+    }).catch(()=>msg("No se pudo guardar: revisa tu conexión.",true));
+    return;
+  }
+  (S.d[al]=S.d[al]||{})[ind]=lv;
+  const k=al+"|"+ind;if(!S.e.includes(k))S.e.push(k);
+  persist();msg("Guardado: "+al+", "+ind+", nivel "+lv+".");render();
+});
+$("sel").onchange=e=>{sel=e.target.value;render();};
+$("csv").onclick=()=>{const L=["ID_ALUMNO,ID_INDICADOR,NIVEL_OBTENIDO"];
+  for(const a of alumnos())for(const x of IND){const v=S.d[a][x.id];if(v)L.push(a+","+x.id+","+v);}
+  const u=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/csv"})), l=document.createElement("a");
+  l.href=u;l.download="resultados_evaluacion.csv";l.click();URL.revokeObjectURL(u);};
+$("reset").onclick=()=>{if(confirm("¿Borrar lo capturado y volver a los datos de ejemplo?")){S=fresh();sel="";persist();msg("");render();}};
+desc();render();
+
+function renderRub(){
+  const LV=["Inicial","En desarrollo","Logrado","Destacado"];
+  $("rub").innerHTML='<div class="panel"><div class="scroll"><table class="top" style="min-width:1250px"><thead><tr>'+
+    ["ID","Competencia","Asignatura","Indicador"].concat(LV.map((l,i)=>"Nivel "+(i+1)+" "+l)).map(h=>'<th scope="col"><div class="th-btn" style="cursor:default"><span class="code">'+h+'</span></div></th>').join("")+
+    '</tr></thead><tbody>'+IND.map(x=>'<tr><td><span class="id">'+x.id+'</span></td><td><b>'+x.c+'</b> '+esc(NH.CN[x.c]||"")+'</td><td>'+x.a+'</td><td style="min-width:200px;font-weight:600">'+esc(x.t)+'</td>'+
+    x.n.map(t=>'<td style="min-width:190px;font-size:14px">'+esc(t)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></div>';
+  NH.addHints();
+}
+renderRub();
+NH.reg("evaluacion",T=>{
+  IND=T.INDICADORES.map(r=>({id:r.ID_INDICADOR,c:r.ID_COMPETENCIA,a:r.ID_ASIGNATURA,t:r.INDICADOR,n:[r.NIVEL_1_INICIAL,r.NIVEL_2_EN_DESARROLLO,r.NIVEL_3_LOGRADO,r.NIVEL_4_DESTACADO]}));
+  const d={};T.ALUMNOS.forEach(a=>{d[a.ID_ALUMNO]={};});
+  T.RESULTADOS.forEach(r=>{(d[r.ID_ALUMNO]=d[r.ID_ALUMNO]||{})[r.ID_INDICADOR]=Number(r.NIVEL_OBTENIDO);});
+  S={d:d,e:[]};LIVE=true;sel="";
+  $("f-ind").innerHTML=IND.map(x=>'<option value="'+x.id+'">'+x.id+' – '+esc(x.t)+'</option>').join("");
+  $("reset").hidden=true;renderRub();desc();render();
+});
+
+})();
+(function(){
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const $=id=>document.getElementById("plan-"+id);
+const words=q=>norm(q.trim()).split(/\s+/).filter(Boolean);
+
+const mx=$("mx");
+const hl=e=>{const c=e.target.closest("td.mx");
+  mx.querySelectorAll(".on,.cur").forEach(x=>x.classList.remove("on","cur"));
+  if(!c)return; c.classList.add("cur");
+  mx.querySelector('tbody th[data-r="'+c.dataset.r+'"]').classList.add("on");
+  mx.querySelectorAll("thead th")[+c.dataset.c+1].classList.add("on");};
+mx.addEventListener("mouseover",hl);mx.addEventListener("click",hl);
+mx.addEventListener("mouseleave",()=>mx.querySelectorAll(".on,.cur").forEach(x=>x.classList.remove("on","cur")));
+
+NH.reg("plan",T=>{
+  const C=T.COMPETENCIAS,A=T.ASIGNATURAS,M=T.MATRIZ,hrs={};A.forEach(a=>hrs[a.ID_ASIGNATURA]=a.HORAS_SEMANALES);
+  NH.CN={};C.forEach(c=>NH.CN[c.ID_COMPETENCIA]=c.NOMBRE_COMPETENCIA);
+  $("cl").innerHTML=C.map(c=>'<dt>'+esc(c.ID_COMPETENCIA)+'<span>'+esc(c.NOMBRE_COMPETENCIA)+'</span></dt><dd>'+esc(c.DESCRIPCION)+'</dd>').join("");
+  $("asg").querySelector("tbody").innerHTML=A.map(a=>'<tr><td><span class="id">'+a.ID_ASIGNATURA+'</span></td><td style="font-weight:600">'+esc(a.NOMBRE_ASIGNATURA)+'</td><td>'+esc(a.AREA)+'</td><td class="num">'+a.HORAS_SEMANALES+'</td></tr>').join("")+
+    '<tr class="foot"><td></td><td>Total semanal</td><td></td><td class="num">'+A.reduce((s,a)=>s+Number(a.HORAS_SEMANALES||0),0)+'</td></tr>';
+  const head='<thead><tr><th scope="col">Competencia</th>'+M.map(m=>'<th scope="col"><span class="an">'+esc(m.NOMBRE_ASIGNATURA)+'</span><span class="ah">'+(hrs[m.ID_ASIGNATURA]||"")+' h por semana</span></th>').join("")+
+    '<th scope="col" class="tot"><span class="an">Asignaturas</span></th><th scope="col" class="tot"><span class="an">Principales</span></th></tr></thead>';
+  const ST={P:"contribución principal",A:"contribución de apoyo"};
+  const rows=C.map((c,ci)=>{const k=c.ID_COMPETENCIA;
+    const cells=M.map((m,ai)=>{const v=m[k]||"";return '<td class="mx '+(v?v.toLowerCase():"e")+'" data-r="'+ci+'" data-c="'+ai+'" title="'+k+' en '+esc(m.NOMBRE_ASIGNATURA)+': '+(ST[v]||"sin relación directa")+'">'+v+(v?"":'<span class="sr">Sin relación</span>')+'</td>';}).join("");
+    return '<tr><th scope="row" data-r="'+ci+'"><b>'+k+'</b> '+esc(c.NOMBRE_COMPETENCIA)+'</th>'+cells+'<td class="tot">'+M.filter(m=>m[k]).length+'</td><td class="tot">'+M.filter(m=>m[k]==="P").length+'</td></tr>';}).join("");
+  const foot='<tr class="foot"><th scope="row">Competencias por asignatura</th>'+M.map(m=>'<td class="tot">'+C.filter(c=>m[c.ID_COMPETENCIA]).length+'</td>').join("")+'<td></td><td></td></tr>';
+  $("mx").innerHTML=head+'<tbody>'+rows+foot+'</tbody>';
+});
+
+})();
+(function(){
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const $=id=>document.getElementById("formacion-"+id);
+const words=q=>norm(q.trim()).split(/\s+/).filter(Boolean);
+let D=[{"id": "CUR-01", "n": "Comprensión lectora y escritura argumentativa en el aula", "c": "C01", "a": ["ASG-01", "ASG-07"], "e": ["EST-01", "EST-02", "EST-03"], "o": "Que el docente diseñe actividades de lectura y escritura que mejoren la comprensión y la argumentación de sus alumnos.", "k": "Niveles de comprensión lectora; círculos de lectura; diario de escritura; rúbricas de redacción; adaptaciones para alumnos con dificultades lectoras.", "h": 20, "m": "Mixta (presencial y en línea)", "v": "Secuencia didáctica aplicada y analizada con evidencias de los alumnos", "b": 14}, {"id": "CUR-02", "n": "Enseñanza de las matemáticas con material manipulable y GeoGebra", "c": "C02", "a": ["ASG-02", "ASG-04"], "e": ["EST-08", "EST-09", "EST-12"], "o": "Que el docente utilice recursos concretos y digitales para enseñar fracciones, álgebra y geometría.", "k": "Del material concreto a la representación abstracta; juegos de estrategia; exploración geométrica en GeoGebra; análisis de errores frecuentes.", "h": 24, "m": "Presencial", "v": "Plan de clase con material manipulable y reporte de aplicación", "b": 14}, {"id": "CUR-03", "n": "Convivencia escolar y mediación de conflictos entre pares", "c": "C04", "a": ["ASG-06", "ASG-10"], "e": ["EST-19", "EST-20", "EST-24"], "o": "Que el docente promueva un ambiente de respeto y forme estudiantes capaces de resolver conflictos mediante el diálogo.", "k": "Asamblea de aula; pasos de la mediación entre pares; tutoría entre pares; acuerdos de convivencia y seguimiento.", "h": 16, "m": "En línea", "v": "Protocolo de mediación del grupo y registro de la primera asamblea", "b": 13}], COMP={"C01": "Comunicación y lectura", "C02": "Pensamiento matemático", "C03": "Pensamiento científico", "C04": "Convivencia y ciudadanía", "C05": "Aprender a aprender y TIC"}, ASG={"ASG-01": "Lengua y Literatura", "ASG-02": "Matemáticas", "ASG-03": "Biología", "ASG-04": "Física", "ASG-05": "Química", "ASG-06": "Formación Cívica y Ética", "ASG-07": "Historia", "ASG-08": "Geografía", "ASG-09": "Tecnología e Informática", "ASG-10": "Tutoría y Desarrollo Socioemocional"}, EST={"EST-01": "Lectura en voz alta con pausas reflexivas", "EST-02": "Círculos de lectura", "EST-03": "Diario de escritura semanal", "EST-04": "Debate estructurado", "EST-05": "Resumen con organizador gráfico", "EST-06": "Producción de podcast escolar", "EST-07": "Resolución de problemas con situaciones cotidianas", "EST-08": "Material manipulable para fracciones y álgebra", "EST-09": "Juegos de estrategia matemática", "EST-10": "Proyecto de presupuesto familiar", "EST-11": "Ejercicios graduados con retroalimentación inmediata", "EST-12": "Exploración de geometría con GeoGebra", "EST-13": "Indagación con experimentos sencillos", "EST-14": "Feria de ciencias escolar", "EST-15": "Análisis de noticias científicas", "EST-16": "Construcción de modelos y maquetas", "EST-17": "Aprendizaje basado en problemas ambientales locales", "EST-18": "Simulaciones virtuales de ciencias", "EST-19": "Asamblea de aula", "EST-20": "Mediación entre pares", "EST-21": "Análisis de dilemas éticos", "EST-22": "Proyecto de servicio comunitario", "EST-23": "Dramatización de conflictos cotidianos", "EST-24": "Tutoría entre pares", "EST-25": "Agenda de planificación semanal", "EST-26": "Técnica Pomodoro para el estudio", "EST-27": "Portafolio de evidencias digital", "EST-28": "Búsqueda y evaluación de fuentes", "EST-29": "Autoevaluación y coevaluación con rúbricas", "EST-30": "Tablero Kanban de tareas"};
+
+D.forEach(c=>c.hay=norm([c.id,c.n,c.c,COMP[c.c],c.a.join(" "),c.a.map(a=>ASG[a]).join(" "),c.e.join(" "),c.o,c.k,c.m,c.v].join(" ")));
+const st={q:"",open:new Set()};let NAL=40;
+const tags=(l,m)=>'<div class="tags">'+l.map(x=>'<span class="tag" title="'+esc(m[x])+'">'+x+'</span>').join("")+'</div>';
+function render(){
+  const w=words(st.q), list=D.filter(c=>w.every(x=>c.hay.includes(x)));
+  $("count").textContent="Mostrando "+list.length+" de "+D.length+" cursos";
+  $("clear").hidden=!st.q;
+  $("body").innerHTML=list.length?list.map(c=>{const o=st.open.has(c.id);
+    return '<tr class="student'+(o?" open":"")+'"><td><span class="id">'+c.id+'</span></td><td style="min-width:240px;font-weight:600">'+esc(c.n)+'</td><td style="min-width:160px"><b>'+c.c+'</b> '+esc(COMP[c.c])+
+    '</td><td>'+tags(c.a,ASG)+'</td><td>'+tags(c.e,EST)+'</td><td class="num">'+c.h+' h</td><td>'+esc(c.m)+'</td><td class="num">'+c.b+' de '+NAL+'</td>'+
+    '<td><button type="button" class="adapt-toggle" aria-expanded="'+o+'" data-id="'+c.id+'"><span>Ver</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></td></tr>'+
+    (o?'<tr class="detail"><td colspan="9"><div class="d-inner"><dl><dt>Objetivo</dt><dd>'+esc(c.o)+'</dd><dt>Contenidos</dt><dd>'+esc(c.k)+'</dd><dt>Evidencia final</dt><dd>'+esc(c.v)+'</dd></dl></div></td></tr>':"");}).join("")
+    :'<tr><td colspan="9"><div class="empty"><p>Ningún curso coincide con la búsqueda.</p><button type="button" class="link" id="formacion-ec">Borrar búsqueda</button></div></td></tr>';
+}
+const clearAll=()=>{st.q="";$("q").value="";render();};
+$("q").oninput=e=>{st.q=e.target.value;render();};
+$("clear").onclick=clearAll;
+$("body").onclick=e=>{if(e.target.closest("#formacion-ec")){clearAll();return;}
+  const b=e.target.closest(".adapt-toggle");if(!b)return;const id=b.dataset.id;
+  st.open.has(id)?st.open.delete(id):st.open.add(id);render();document.querySelector('.adapt-toggle[data-id="'+id+'"]').focus();};
+render();
+
+NH.reg("formacion",T=>{
+  const mp=(L,k,v)=>{const o={};L.forEach(x=>o[x[k]]=x[v]);return o;};
+  ASG=mp(T.ASIGNATURAS,"ID_ASIGNATURA","NOMBRE_ASIGNATURA");EST=mp(T.ESTRATEGIAS,"ID_ESTRATEGIA","NOMBRE");COMP=mp(T.COMPETENCIAS,"ID_COMPETENCIA","NOMBRE_COMPETENCIA");
+  NAL=T.ALUMNOS.length;
+  D=T.CURSOS.map(r=>({id:r.ID_CURSO,n:r.NOMBRE_CURSO,c:r.ID_COMPETENCIA,a:String(r.ID_ASIGNATURA).split(/;\s*/),e:String(r.ID_ESTRATEGIA).split(/;\s*/),o:r.OBJETIVO,k:r.CONTENIDOS,h:r.DURACION_HORAS,m:r.MODALIDAD,v:r.EVIDENCIA_FINAL,b:r.ALUMNOS_NIVEL_BAJO}));
+  D.forEach(c=>c.hay=norm([c.id,c.n,c.c,COMP[c.c],c.a.join(" "),c.a.map(a=>ASG[a]).join(" "),c.e.join(" "),c.o,c.k,c.m,c.v].join(" ")));
+  st.open.clear();render();
+});
+
+})();
+
+const VIEWS=["inicio", "alumnos", "estrategias", "evaluacion", "plan-estudios", "formacion"], TITLES={"inicio": "Inicio", "alumnos": "Alumnos", "estrategias": "Estrategias", "evaluacion": "Evaluación", "plan-estudios": "Plan de estudios", "formacion": "Formación docente"};
+const hints=()=>document.querySelectorAll(".scroll").forEach(s=>{if(s._h)s._h.hidden=s.scrollWidth<=s.clientWidth+1;});
+function addHints(){document.querySelectorAll(".scroll").forEach(s=>{if(s._h)return;const p=document.createElement("p");p.className="hint";p.hidden=true;
+  p.textContent="Desliza la tabla hacia los lados para ver más columnas.";s.parentElement.before(p);s._h=p;});hints();}
+NH.addHints=addHints;addHints();
+function route(){
+  const h=(location.hash||"#inicio").slice(1), v=VIEWS.includes(h)?h:"inicio";
+  VIEWS.forEach(n=>{document.getElementById("sec-"+n).hidden=n!==v;});
+  document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v){a.setAttribute("aria-current","page");a.scrollIntoView({inline:"center",block:"nearest"});}else a.removeAttribute("aria-current");});
+  document.title=TITLES[v]+" – Secundaria Niños Héroes";window.scrollTo(0,0);hints();
+}
+addEventListener("hashchange",route);addEventListener("resize",hints);route();
+
+(function(){
+  const $=id=>document.getElementById(id), box=$("conn");
+  const say=(t,c)=>{$("conn-msg").textContent=t;box.className="conn"+(c?" "+c:"");};
+  function counts(){const T=NH.T,m={alumnos:T.ALUMNOS.length+" alumnos",estrategias:T.ESTRATEGIAS.length+" estrategias",evaluacion:T.INDICADORES.length+" indicadores","plan-estudios":T.ASIGNATURAS.length+" asignaturas",formacion:T.CURSOS.length+" cursos"};
+    for(const k in m){const e=document.querySelector('[data-n="'+k+'"]');if(e)e.textContent=m[k];}}
+  async function conectar(k){
+    say("Conectando con Google Sheets…");
+    try{
+      const r=await NH.get(k);
+      if(!r.ok){say(r.error+" Mientras tanto se muestran datos de ejemplo.","err");return;}
+      NH.T=r.tablas;try{localStorage.setItem("nh-clave",k);}catch(e){}
+      for(const n in NH.subs){try{NH.subs[n](r.tablas);}catch(e){console.error(n,e);}}
+      counts();NH.addHints();
+      say("Conectado a Google Sheets. Última actualización: "+new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}),"ok");
+      $("conn-f").hidden=true;$("conn-r").hidden=false;$("conn-d").hidden=false;
+    }catch(e){say("No se pudo conectar con la hoja. Revisa tu internet y que la aplicación web esté publicada con acceso para «Cualquier persona». Se muestran datos de ejemplo.","err");}
+  }
+  $("conn-f").addEventListener("submit",e=>{e.preventDefault();const k=$("conn-k").value.trim();if(k)conectar(k);});
+  $("conn-r").onclick=()=>conectar(NH.key());
+  $("conn-d").onclick=()=>{try{localStorage.removeItem("nh-clave");}catch(e){}location.reload();};
+  if(NH.key())conectar(NH.key());
+})();
+</script>
+</body>
+</html>
