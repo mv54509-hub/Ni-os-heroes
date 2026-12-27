@@ -1,1 +1,1 @@
-PRUEBA_PROYECTO
+Página de la escuela
